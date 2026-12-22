@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantfilter3d"
+version = "1.0.0"
+description = "Two-stage adaptive cross-view geometry filtering for calibration-free 3D plant phenotyping"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.9",
+]
+
+[tool.setuptools.packages.find]
+include = ["plantfilter3d*"]
