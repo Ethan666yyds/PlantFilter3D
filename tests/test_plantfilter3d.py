@@ -79,9 +79,10 @@ class TestPlantFilter3D(unittest.TestCase):
         self.assertEqual(info["effective_min_views"], 2)
 
     def test_sim3_registration_and_hull_trait_recovery(self) -> None:
+        from plantfilter3d import evaluate_point_cloud
+
         rng = np.random.default_rng(42)
         ref = rng.uniform(-0.25, 0.25, size=(600, 3))
-        true_sim3 = {"scale": 2.0, "rotation": np.eye(3), "translation": np.array([0.5, -0.3, 1.0])}
         pred_clean = apply_sim3(ref, {"scale": 0.5, "rotation": np.eye(3), "translation": np.array([-0.25, 0.15, -0.5])})
 
         est = register_trimmed_icp_sim3(pred_clean, ref)
@@ -90,6 +91,12 @@ class TestPlantFilter3D(unittest.TestCase):
         self.assertEqual(traits["status"], "ok")
         self.assertLess(traits["ape"]["hull_volume_ape_pct"], 1.0)
         self.assertAlmostEqual(fit_umeyama_sim3(pred_clean, ref)["scale"], 2.0, places=5)
+
+        # Verify public end-to-end `evaluate_point_cloud()` entry point on a 120-point cloud
+        res_e2e = evaluate_point_cloud(pred_clean[:120], ref[:120])
+        self.assertEqual(res_e2e["status"], "ok")
+        self.assertEqual(res_e2e["traits"]["status"], "ok")
+        self.assertLess(res_e2e["n_cd_pct"], 0.1)
 
 
 if __name__ == "__main__":

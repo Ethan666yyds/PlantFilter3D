@@ -27,5 +27,6 @@ class EvalConfig:
     independent_registration: bool = True
     max_eval_points: int = 300_000
     max_ref_query_points: int = 150_000
+    max_hull_points: int = 50_000
     fscore_abs_mm: float = 5.0
     fscore_rel_diag_frac: float = 0.01

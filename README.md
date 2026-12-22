@@ -77,7 +77,7 @@ The evaluation uses published reconstruction references from three public multi-
 
 - **TomatoWUR** (44 plants, 15 views/plant): van Marrewijk *et al.*, *Data in Brief*, vol. 61, Art. no. 111852, 2025.
 - **TomatoPGT** (6 multi-view scans with stem labels, 67 views/scan): Nethala *et al.*, *Data in Brief*, vol. 66, Art. no. 112642, 2026.
-- **GaussianPlant** (10 multi-species plants, 63–214 views/plant): Yang *et al.*, *arXiv:2512.14087*, 2025.
+- **GaussianPlant** (10 photographed physical artificial plants, 63–214 views/plant): Yang *et al.*, *arXiv:2512.14087*, 2025.
 
 ---
 
